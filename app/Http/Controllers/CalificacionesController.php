@@ -584,6 +584,110 @@ class CalificacionesController extends Controller
         return $eventosFiltrados;
     }
 
+/**
+ * Descargar PDF con TODOS los cursos auditados:
+ * rojos (error), amarillos (warning) y verdes (ok).
+ */
+public function descargarPDFTodos()
+{
+    $categoryIds = request()->input('categories', []);
+
+    $rawActividades = $this->moodle->getReporteCalificaciones($categoryIds);
+    $rawForos = $this->moodle->getReporteForos($categoryIds);
+    $rawExamenes = $this->moodle->getReporteExamenes($categoryIds);
+
+    $raw = $this->unificarReportes(
+        $rawActividades,
+        $rawForos,
+        $rawExamenes
+    );
+
+    $eventosFiltrados = $this->getEventosCurso1507();
+
+    $reporteAuditoria = $this->procesarAuditoriaPostAcademia(
+        $raw,
+        $eventosFiltrados
+    );
+
+    if (isset($reporteAuditoria['error'])) {
+        return redirect()
+            ->route('calificaciones.index', request()->query())
+            ->with('error', $reporteAuditoria['error']);
+    }
+
+    $datosPDF = $this->prepararDatosTodosParaPDF($reporteAuditoria);
+
+    $pdf = PDF::loadView('pdf.reporte_calificaciones_todos', $datosPDF);
+
+    $pdf->setPaper('a4', 'landscape');
+
+    return $pdf->download(
+        'reporte_calificaciones_todos_' . now()->format('Ymd_His') . '.pdf'
+    );
+}
+
+/**
+ * Preparar los datos de TODOS los cursos, sin filtrar por estado.
+ */
+private function prepararDatosTodosParaPDF(array $reporteAuditoria): array
+{
+    $cursosReporte = [];
+
+    foreach ($reporteAuditoria['cursos'] as $curso) {
+        $seguimiento = [];
+        $observaciones = [];
+
+        foreach ($curso['temas_auditados'] ?? [] as $tema) {
+            $temaNum = $tema['tema_numero'];
+
+            if ($tema['estado'] === 'error') {
+                $seguimiento[] = "T{$temaNum}: PROBLEMA";
+                $observaciones[] = "T{$temaNum}: " . $tema['mensaje'];
+            } elseif ($tema['estado'] === 'warning') {
+                $seguimiento[] = "T{$temaNum}: JUSTIFICADO";
+                $observaciones[] = "T{$temaNum}: " . $tema['mensaje'];
+            } else {
+                $seguimiento[] = "T{$temaNum}: COMPLETO";
+            }
+        }
+
+        if (empty($seguimiento)) {
+            $seguimiento[] = 'Sin temas auditados';
+        }
+
+        if (empty($observaciones)) {
+            $observaciones[] = $curso['estado'] === 'warning'
+                ? ($curso['mensaje'] ?: 'Revisar el curso; existen advertencias.')
+                : ($curso['estado'] === 'ok'
+                    ? 'Sin problemas de calificación detectados.'
+                    : 'No se encontraron temas de corte para auditar.');
+        }
+
+        $cursosReporte[] = [
+            'curso' => $curso['curso'],
+            'categoria' => $curso['categoryname'] ?? 'Sin categoría',
+            'profesor' => $curso['profesor'] ?? 'Sin profesor asignado',
+            'tema_corte' => $curso['tema_corte'] ?? null,
+            'seguimiento' => implode(' · ', $seguimiento),
+            'observaciones' => implode(' | ', $observaciones),
+            'estado' => $curso['estado'],
+            'mensaje' => $curso['mensaje'] ?? '',
+        ];
+    }
+
+    $coleccion = collect($cursosReporte);
+
+    return [
+        'cursos' => $cursosReporte,
+        'fecha_academia' => $reporteAuditoria['fecha_academia'],
+        'fecha_reporte' => $reporteAuditoria['fecha_reporte'],
+        'total_cursos' => $coleccion->count(),
+        'cursos_error' => $coleccion->where('estado', 'error')->count(),
+        'cursos_warning' => $coleccion->where('estado', 'warning')->count(),
+        'cursos_ok' => $coleccion->where('estado', 'ok')->count(),
+    ];
+}
+
     public function descargarPDF()
     {
         $categoryIds = request()->input('categories', []);

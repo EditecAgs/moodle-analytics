@@ -9,6 +9,7 @@ use App\Http\Controllers\CursosController;
 use App\Http\Controllers\CalificacionesController;
 use App\Http\Controllers\LimpiezaController;
 use App\Http\Middleware\SimpleAuthMiddleware;
+use App\Http\Controllers\DocentesControllerPeriodos;
 
 // ─── Login ────────────────────────────────────────────
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -24,6 +25,7 @@ Route::middleware(SimpleAuthMiddleware::class)->group(function () {
     
     Route::get('/calificaciones', [CalificacionesController::class, 'index'])->name('calificaciones.index');
     Route::get('calificaciones/pdf', [CalificacionesController::class, 'descargarPDF'])->name('calificaciones.descargar-pdf');
+    Route::get('/calificaciones/pdf-todos',[CalificacionesController::class, 'descargarPDFTodos'])->name('calificaciones.descargar-pdf-todos');
     Route::get('/calificaciones/pdf-grafica', [CalificacionesController::class, 'descargarPDFGrafica'])->name('calificaciones.pdf.grafica');
     Route::get('/calificaciones/chart-image', [ChartImageController::class, 'generarGraficaPastel'])->name('calificaciones.chart-image');
     // Docentes
@@ -32,6 +34,12 @@ Route::middleware(SimpleAuthMiddleware::class)->group(function () {
     Route::get('/docentes/pdf-all', [DocentesController::class, 'exportPdfAll'])
     ->name('docentes.pdf.all');
     Route::get('/docentes/pdf/barchart', [DocentesController::class, 'exportPdfBarChart'])->name('docentes.pdf.barchart');
+
+    //Docentes periodos
+    Route::get('/docentes/periodos', [DocentesControllerPeriodos::class, 'index'])->name('periodos.index');
+    Route::get('/docentes/periodos/pdf', [DocentesControllerPeriodos::class,'exportPdf'])->name('periodos.pdf');
+
+    Route::get('/docentes/periodos/pdf-all', [DocentesControllerPeriodos::class,'exportPdfAll'])->name('periodos.pdf.all');
 
     // Alumnos
     Route::get('/alumnos/riesgo', [AlumnosController::class, 'riesgo'])->name('alumnos.riesgo');

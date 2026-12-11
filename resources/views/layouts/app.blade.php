@@ -347,8 +347,11 @@
             <a href="{{ route('calificaciones.index') }}" class="nav-item {{ request()->routeIs('calificaciones.*') ? 'active' : '' }}">
                 <span class="icon">📚</span> Calificaciones
             </a>
+            <a href="{{ route('periodos.index') }}" class="nav-item {{ request()->routeIs('periodos.*') ? 'active' : '' }}">
+                <span class="icon">📅</span> Docentes (Periodos)
+                        </a>
            <!-- <a href="{{ route('alumnos.riesgo') }}" class="nav-item {{ request()->routeIs('alumnos.*') ? 'active' : '' }}">
-                <span class="icon">⚠️</span> Alumnos en riesgo
+                <span class="icon"></span> Alumnos en riesgo
             </a> -->
 
             <div class="nav-section">Sistema</div>

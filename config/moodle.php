@@ -18,5 +18,5 @@ return [
 
     'categorias_ead' => $isTest
         ? array_map('intval', explode(',', env('MOODLE_TEST_CATEGORIES', '1')))
-        : array_map('intval', explode(',', env('MOODLE_CATEGORIES', '450'))),
+        : array_map('intval', explode(',', env('MOODLE_CATEGORIES', '490'))),
 ];

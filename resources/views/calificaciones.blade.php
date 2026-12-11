@@ -12,6 +12,13 @@
        style="background:#dc2626; color:white; padding:6px 12px; border-radius:6px; text-decoration:none; font-size:12px; display:inline-flex; align-items:center; gap:6px;">
         📄 Descargar PDF Rojos
     </a>
+    <a href="{{ route('calificaciones.descargar-pdf-todos', request()->query()) }}"
+   target="_blank"
+   style="background:#2563eb; color:white; padding:6px 12px;
+          border-radius:6px; text-decoration:none; font-size:12px;
+          display:inline-flex; align-items:center; gap:6px;">
+    📄 Descargar PDF Todos
+</a>
     
    <!-- <a href="{{ route('calificaciones.pdf.grafica', request()->query()) }}" 
    target="_blank"
@@ -76,14 +83,14 @@
 {{-- Filtro categorías --}}
 <form method="GET" style="margin-bottom:1.5rem; padding:1rem; background:#f8fafc; border-radius:8px;">
     <label style="font-weight:600; margin-right:1rem;">Filtrar por categorías:</label>
-    <input type="checkbox" name="categories[]" value="444" id="cat444" {{ in_array('444', request('categories', [])) ? 'checked' : '' }}>
-    <label for="cat444">444</label>
+    <input type="checkbox" name="categories[]" value="489" id="cat489" {{ in_array('489', request('categories', [])) ? 'checked' : '' }}>
+    <label for="cat444">489</label>
     
-    <input type="checkbox" name="categories[]" value="445" id="cat445" {{ in_array('445', request('categories', [])) ? 'checked' : '' }}>
-    <label for="cat445">445</label>
+    <input type="checkbox" name="categories[]" value="488" id="cat488" {{ in_array('488', request('categories', [])) ? 'checked' : '' }}>
+    <label for="cat488">488</label>
     
-    <input type="checkbox" name="categories[]" value="450" id="cat450" {{ in_array('450', request('categories', [])) ? 'checked' : '' }}>
-    <label for="cat450">450</label>
+    <input type="checkbox" name="categories[]" value="490" id="cat490" {{ in_array('490', request('categories', [])) ? 'checked' : '' }}>
+    <label for="cat490">490</label>
     
     <button type="submit" style="margin-left:1rem; padding:0.25rem 1rem; background:#3b82f6; color:white; border:none; border-radius:4px; cursor:pointer;">Filtrar</button>
     

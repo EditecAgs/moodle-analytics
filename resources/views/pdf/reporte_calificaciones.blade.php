@@ -200,7 +200,7 @@
             </div>
         </div>
         <div class="meta">
-            Fecha reporte: {{ $fecha_reporte }}<br>
+          
             TecNM Campus Aguascalientes
         </div>
     </div>
@@ -221,13 +221,15 @@
             </thead>
             <tbody>
                 @foreach($cursos as $curso)
-                @php
-                    $rowClass = match($curso['estado']) {
-                        'error' => 'row-error',
-                        'warning' => 'row-warning',
-                        default => 'row-success'
-                    };
-                @endphp
+                    @php
+                        $estado = strtolower(trim($curso['estado'] ?? ''));
+
+                        $rowClass = match($estado) {
+                            'success' => 'row-success',
+                            'error', 'warning' => 'row-error',
+                            default => 'row-error'
+                        };
+                    @endphp
                 <tr class="{{ $rowClass }}">
                     <td>
                         <div class="curso-nombre">{{ $curso['curso'] }}</div>

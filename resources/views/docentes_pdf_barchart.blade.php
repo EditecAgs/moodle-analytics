@@ -458,7 +458,7 @@
                         $sufijo    = $pctReal > 100 ? '% ++' : '%';
                         $displayPct = number_format($pctReal, 1) . $sufijo;
 
-                        $catColors  = [444 => 'badge-purple', 445 => 'badge-green', 450 => 'badge-amber'];
+                        $catColors  = [488 => 'badge-purple', 489 => 'badge-green', 490 => 'badge-amber'];
                         $badgeClass = $catColors[$curso['category']] ?? 'badge-gray';
                     @endphp
                     <tr>

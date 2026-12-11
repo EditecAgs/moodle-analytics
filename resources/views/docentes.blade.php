@@ -101,9 +101,9 @@
 
     <form method="GET" style="margin-bottom:1rem;">
         <label>Categorías:</label><br>
-        <input type="checkbox" name="categories[]" value="444" {{ in_array('444', request('categories', [])) ? 'checked' : '' }}> 444
-        <input type="checkbox" name="categories[]" value="445" {{ in_array('445', request('categories', [])) ? 'checked' : '' }}> 445
-        <input type="checkbox" name="categories[]" value="450" {{ in_array('450', request('categories', [])) ? 'checked' : '' }}> 450
+        <input type="checkbox" name="categories[]" value="488" {{ in_array('488', request('categories', [])) ? 'checked' : '' }}> 488
+        <input type="checkbox" name="categories[]" value="489" {{ in_array('489', request('categories', [])) ? 'checked' : '' }}> 489
+        <input type="checkbox" name="categories[]" value="490" {{ in_array('490', request('categories', [])) ? 'checked' : '' }}> 490
         <button type="submit">Filtrar</button>
     </form>
 
@@ -159,7 +159,7 @@
                                 <td style="color:#64748b;">{{ $curso['docente_nombre'] ?? 'Sin asignar' }}</td>
                                 <td style="text-align:center;">
                                     @php
-                                        $catColors = [444 => 'badge-purple', 445 => 'badge-green', 450 => 'badge-amber'];
+                                        $catColors = [488 => 'badge-purple', 489 => 'badge-green', 490 => 'badge-amber'];
                                         $badgeClass = $catColors[$curso['category']] ?? 'badge-gray';
                                     @endphp
                                     <span class="badge {{ $badgeClass }}">{{ $curso['category'] }}</span>

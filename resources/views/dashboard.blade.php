@@ -20,7 +20,7 @@
         <div class="metric-card green">
             <div class="metric-label">Cursos EaD</div>
             <div class="metric-value">{{ $totalCursos }}</div>
-            <div class="metric-sub">categorías 444, 445, 450</div>
+            <div class="metric-sub">categorías 488, 489, 490</div>
         </div>
     </div>
 
@@ -30,7 +30,7 @@
             <div>
                 <div class="card-title" style="margin:0;">Tareas entregadas por curso</div>
                 <div style="font-size:12px; color:#94a3b8; margin-top:2px;">
-                    Categorías EaD: 444 · 445 · 450
+                    Categorías EaD: 488 · 489 · 490
                 </div>
             </div>
         </div>

@@ -23,7 +23,7 @@ class MoodleService
             $this->token         = config('moodle.token');
             $this->cacheTtl      = (int) config('moodle.cache_ttl', 1800);
             $this->endpoint      = config('moodle.endpoint', '/webservice/rest/server.php');
-            $this->categoriasEad = config('moodle.categorias_ead', [450]);
+            $this->categoriasEad = config('moodle.categorias_ead', [490]);
             $this->verifySsl     = config('moodle.verify_ssl', true);
         }
 
@@ -61,6 +61,9 @@ protected function fetch(string $function, array $params): array
             $token = env('MOODLE_TOKEN_OTHERS');
         }
         if ($function === 'local_global_reports_access_teachers_report') {
+            $token = env('MOODLE_TOKEN_OTHERS');
+        }
+        if ($function === 'local_global_reports_access_teachers_report_periods') {
             $token = env('MOODLE_TOKEN_OTHERS');
         }
         if ($function === 'local_global_reports_topic_completion_forum_report') {
@@ -175,7 +178,7 @@ protected function fetch(string $function, array $params): array
     }
 
     /**
-     * Todos los cursos de las categorías EaD (444, 445, 450).
+     * Todos los cursos de las categorías EaD (444, 445, 450, 488, 489, 490).
      * Hace una llamada por categoría y combina los resultados.
      */
     public function getCursosEaD(): array
@@ -379,6 +382,11 @@ public function getEventos(array $courseIds = [], ?int $from = null, ?int $to = 
     }
 
     $data = $this->call('core_calendar_get_calendar_events', $params);
+    Log::debug('DIAGNOSTICO CALENDARIO MOODLE', [
+    'total_eventos' => count($data['events'] ?? []),
+    'nombres' => array_column($data['events'] ?? [], 'name'),
+    'parametros' => $params,
+]);
 
     return $data['events'] ?? [];
 }
@@ -398,6 +406,21 @@ public function getReporteAccesosDocentes(array $categoryIds = []): array
 
     return $this->fetchAllPaginated(
         'local_global_reports_access_teachers_report',
+        $params
+    );
+}
+
+public function getReporteAccesosDocentesPeriodos(array $categoryIds = []): array
+{
+    $categorias = empty($categoryIds) ? $this->categoriasEad : $categoryIds;
+
+    $params = [];
+    foreach ($categorias as $i => $id) {
+        $params["categories[{$i}]"] = $id;
+    }
+
+    return $this->fetchAllPaginated(
+        'local_global_reports_access_teachers_report_periods',
         $params
     );
 }
